@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}InvestMate{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'assistant/css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <nav class="navbar">
+
+    <div class="logo"><a class="logo-link" href="{% url 'home' %}">InvestMate</a></div>
+
+    <ul class="nav-links">
+      <li><a href="{% url 'plans' %}">Plans</a></li>
+      <li><a href="{% url 'categories' %}">Categories</a></li>
+      <li><a href="{% url 'tips' %}">Tips</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'future_goals' %}">Future Goals</a></li>
+
+    </ul>
+
+    <a class="nav-btn-link" href="{% url 'plans' %}">
+      <button class="nav-btn">Get Started</button>
+    </a>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+</body>
+</html>
